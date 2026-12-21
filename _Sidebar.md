@@ -2,6 +2,7 @@
 
 **English**
 - [Home](Home)
+- [Vision & Goals](Vision-and-Goals)
 - [Quick Start](Quick-Start)
 - [Architecture & Protocol](Architecture)
 - [Memory & Local Sync](Memory-and-Sync)
@@ -12,6 +13,7 @@
 
 **简体中文**
 - [首页概览](Home-zh-CN)
+- [项目愿景与目标](Vision-and-Goals-zh-CN)
 - [快速开始](Quick-Start-zh-CN)
 - [核心架构与协议](Architecture-zh-CN)
 - [记忆体系与本地同步](Memory-and-Sync-zh-CN)
