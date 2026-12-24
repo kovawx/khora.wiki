@@ -2,7 +2,7 @@
 
 [English](Memory-and-Sync) | [简体中文](Memory-and-Sync-zh-CN)
 
-Khora treats the Hub SQLite database as the **authoritative memory vault** while allowing local CLI agents (Codex, Claude Code, Gemini CLI, etc.) to keep local Markdown/JSONL memory files synchronized automatically across machines.
+Khora uses the Hub SQLite database as the **authoritative memory vault**—providing both a shared factual baseline for cross-machine collaboration and a durable experience store for model self-growth across deliveries—while keeping local Markdown/JSONL files synchronized across CLI agents (Codex, Claude Code, Gemini CLI, etc.).
 
 ---
 
@@ -37,6 +37,14 @@ Khora treats the Hub SQLite database as the **authoritative memory vault** while
 4. **Anti-Resurrection Tombstones**:
    - When an operator deletes a locally synced card or freezes it to `ColdArchive (2)` in the Console, Hub records its content hash as revoked.
    - On the next sync cycle, Hub returns `revoked_hashes` in `MemorySyncRes`, and `khora-adapter` prunes those entries from the local mirror and ignores them in future uploads — deleted memories **never come back**.
+
+---
+
+## Background Curation & Deduplication
+
+- **Configurable Curation Policy**: Run background distillation via a designated model, a designated node, or an idle helper node without crowding active turn contexts.
+- **Context-Aware Deduplication**: The curator receives the target node's existing top hot memory summaries (`existing_memories`) to skip rephrased duplicates and filter out ephemeral ticket status, one-off commit SHAs, or node version logs.
+- **SQLite Near-Duplicate Merging**: Before inserting a new card, SQLite strips leading `[Category]` tags and computes lexical/CJK bigram similarity, reinforcing matching existing cards instead of creating duplicates.
 
 ---
 

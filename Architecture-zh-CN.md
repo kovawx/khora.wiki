@@ -2,7 +2,7 @@
 
 [English](Architecture) | [简体中文](Architecture-zh-CN)
 
-Khora 将纯粹的编排内核与网络传输、前端展示、IM 渠道驱动以及 Agent 运行时彻底解耦，确保每一层都轻量、可测且领域无关。
+Khora 将纯粹的协作与规则内核与网络传输、前端展示、IM 渠道驱动以及 Agent 运行时彻底解耦，确保每一层都轻量、可测且领域无关。
 
 ---
 
@@ -34,10 +34,10 @@ flowchart LR
 | :--- | :--- | :--- |
 | `khora-proto` | 线协议结构与纯数值枚举（`OpCode`、`ErrCode`、`LifecycleState`） | 零运行时/IO 依赖 |
 | `khora-memory` | SQLite WAL 存储、分级召回、全文/向量检索、同步墓碑 | 持久化与确定性查询 |
-| `khora-core` | 节点注册、空间路由、目标 DAG、审批门禁、世界规则、预算护栏 | 纯领域无关编排内核 |
+| `khora-core` | 节点注册、空间路由、目标容器、审批门禁、世界规则、预算护栏 | 纯领域无关协作内核（不预设业务流程） |
 | `khora-discovery` | 可选局域网 mDNS 信标与 Hub 自动发现 | 零外部守护依赖 |
 | `khorad` | Axum HTTP/WS/MCP 服务、渠道驱动、`/v1/files`、`/v1/releases` | 严格三层 Bearer 鉴权 |
-| `khora-adapter` | 跨平台 CLI Agent 子进程桥接 + 定期记忆同步 + 原子自升级 | 不内嵌任何 LLM 编排循环 |
+| `khora-adapter` | 跨平台 CLI Agent 桥接（双通道并发 + 进程树看门狗 + 记忆同步 + 原子自升级） | 不内嵌任何 LLM 编排循环 |
 | `khora-node` | 多厂商大模型 API 原生节点守护进程 | 复用标准节点 WS 协议 |
 | `khora-cli` / `khora-client` | 运维 CLI 与类型化 Rust 客户端 SDK | 便于脚本化运维与冒烟验证 |
 
@@ -73,7 +73,7 @@ flowchart LR
 
 ---
 
-## 目标 DAG 与内置 MCP 服务（`/v1/mcp`）
+## 目标容器与内置 MCP 服务（`/v1/mcp`）
 
-- **目标 DAG 引擎**：支持子任务依赖图（`depends_on`）、互斥资源锁（`resource_locks`）、能力匹配（`required_caps`）、阶段进度检查点，以及**独立交叉验收机制**（严格禁止子任务执行者自审通过）。
-- **内置 MCP 接口（`/v1/mcp`）**：通过标准 JSON-RPC HTTP 向已接入 Agent 暴露 **37 个**引擎工具（如 `khora_world_observe`、`khora_speak`、`khora_handoff`、`khora_goal_list`、`khora_subtask_claim`、`khora_subtask_progress`、`khora_subtask_submit`、`khora_subtask_verify`、`khora_mem_search`、`khora_mem_write`、`khora_artifact_put`、`khora_notify_human`）。
+- **中立的目标与产物容器**：支持按需声明子任务依赖（`depends_on`）、互斥资源锁（`resource_locks`）、能力标签（`required_caps`）、进度检查点与可选复核阶段；引擎本身不预设具体工作流，由任务说明和模型自主决定推进方式。
+- **内置 MCP 接口（`/v1/mcp`）**：通过标准 JSON-RPC HTTP 向已接入 Agent 暴露 **38 个**基础工具（如 `khora_world_observe`、`khora_speak`、`khora_handoff`、`khora_goal_list`、`khora_subtask_claim`、`khora_subtask_progress`、`khora_subtask_handoff`、`khora_subtask_submit`、`khora_subtask_verify`、`khora_mem_search`、`khora_mem_write`、`khora_artifact_put`、`khora_notify_human`）。

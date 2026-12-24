@@ -8,7 +8,11 @@ Khora 为跨平台多机集群（Windows / macOS / Linux）提供云端免重启
 
 ## 1. 云端零重启热配置
 
-每个 `khora-adapter` 上线握手后会自动通过 `POST /v1/nodes/{id}/runtime-info` 上报自身的 `adapter_version`、`target_triple`、`host_name` 与本地源码目录。
+每个 `khora-adapter` 上线握手后会自动通过 `POST /v1/nodes/{id}/runtime-info` 上报自身的 `adapter_version`、`target_triple`、`host_name`、本地源码目录，以及动态探测到的可用/当前模型清单（无硬编码模型表）。
+
+常用适配器运行环境变量：
+- `KHORA_MAX_BG_WORKERS`：后台任务通道最大并发槽数（默认 `2`，范围 `1..=8`），交互对话始终走独立通道不被后台重编译阻塞。
+- `KHORA_BUILD_MAX_SILENT_SEC`：存在活跃编译子进程（`cargo`/`rustc`/`go`/`npm` 等）时的最长静默容忍上限（默认 `3600s`），避免长编译被静默超时误杀。
 
 管理员可在 **控制台 → 设置 → 🚀 节点自主升级与云端热配置** 或调用 `PUT /v1/nodes/{id}/policy` 实时下发策略：
 ```json
@@ -54,11 +58,11 @@ flowchart TD
 ## 3. 发版标签与热备份
 
 ### SemVer 标签规范
-- **开发快照（`develop`）**：`v0.0.1-dev.{YYYYMMDDHHmm}`（GitHub Pre-release）
+- **开发快照（`develop`）**：`v0.1.0-dev.{YYYYMMDDHHmm}`（GitHub Pre-release，与 `Cargo.toml` 版本基线一致）
 - **候选版本（RC）**：`vX.Y.Z-rc.{N}`（GitHub Pre-release）
 - **正式稳定版（`main`）**：`vX.Y.Z`（GitHub Latest Stable）
 
-推送任意 `v*` 标签将触发 `.github/workflows/release.yml`，在 Linux（`x86_64`）、macOS（`aarch64`）、Windows（`x86_64`）上原生编译、执行 `--self-check` 并发布 `SHA256SUMS.txt` 与 `adapter-manifest.json`。
+推送任意 `v*` 标签将触发 `.github/workflows/release.yml`，在 Linux（`x86_64`）、macOS（`aarch64` + `x86_64`）、Windows（`x86_64`）上原生编译、执行 `--self-check` 并发布 `SHA256SUMS.txt` 与 `adapter-manifest.json`。
 
 ### SQLite WAL 零停机热备份
 可通过定时任务运行 `deploy/backup-sqlite.sh`：

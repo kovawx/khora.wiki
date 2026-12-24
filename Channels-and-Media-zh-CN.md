@@ -2,7 +2,7 @@
 
 [English](Channels-and-Media) | [简体中文](Channels-and-Media-zh-CN)
 
-Khora 的外部通知与双向对话层采用 **100% 渠道无关** 的插件式设计：所有驱动共用统一的 `ChannelReplySink` 流式接口、声明式事件模板、签名交互按钮与 `/v1/files` 媒体中心。
+多平台 IM 通道是 Khora 的原生通信基础设施，采用 **100% 渠道无关** 的插件式设计：所有驱动共用统一的 `ChannelReplySink` 流式接口、签名交互按钮与 `/v1/files` 媒体中心。Khora 只提供通道能力，不预设何时通知或走哪条通道——何时触达人类、汇报什么内容由任务说明或模型自主决定。
 
 ---
 
@@ -13,7 +13,7 @@ Khora 的外部通知与双向对话层采用 **100% 渠道无关** 的插件式
 | 渠道 (`format`) | 出站通知 | 签名交互按钮 | 双向对话与指令 | 流式输出与媒体附件 |
 | :--- | :---: | :---: | :---: | :---: |
 | **`feishu`**（飞书） | 支持（HMAC-SHA256） | 支持 | 支持（`event_webhook`） | 飞书交互卡片 PATCH 流式更新 + 资源下载 |
-| **`dingtalk`**（钉钉） | 支持（加签 / 机器人直推） | 支持（`actionCard`） | 支持（`stream_ws`） | AI 卡片流式输出（`flowStatus 1→2→3`）+ 媒体下载 |
+| **`dingtalk`**（钉钉） | 支持（加签 / 机器人直推 + 限流响应体核验） | 支持（`actionCard`） | 支持（`stream_ws`） | AI 卡片流式输出（`flowStatus 1→2→3`）+ 媒体下载 |
 | **`telegram`** | 支持（`sendMessage`，Secret 填 `chat_id`） | 支持（`inline_keyboard`） | 可扩展 | 出站 Markdown + 原生按钮 |
 | **`slack`** | 支持 | 支持（Markdown 链接） | 否 | 出站提醒 |
 | **`generic`** | 支持（标准 JSON + `sha256=` 签名头） | 支持（`actions[]`） | 支持（`POST /v1/world/channels/inbound`） | 原生 SSE 流式（`stream: true`）+ Base64 / `file_ids` |

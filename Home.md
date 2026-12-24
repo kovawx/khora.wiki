@@ -2,7 +2,7 @@
 
 [English](Home) | [简体中文](Home-zh-CN)
 
-**Khora** is a high-performance, pure-numeric, headless multi-agent orchestration and world engine written in Rust, paired with a decoupled React/Vite Studio Console (`apps/khora-console`).
+**Khora** is a high-performance, pure-numeric, headless multi-agent collaboration substrate and world engine written in Rust, paired with a decoupled React/Vite Studio Console (`apps/khora-console`).
 
 ---
 
@@ -24,9 +24,9 @@ Khora is a headless multi-agent collaboration substrate written in Rust. It impo
 
 > **Built-In Console Is Just a Reference Implementation**: Khora ships with `apps/khora-console` so you can visualize your fleet immediately, **but it is strictly a personal/reference UI built on Khora's public HTTP / WebSocket / MCP APIs**. You are completely free to discard it or use AI to generate your own custom dashboard, mobile client, or domain-specific UI on top of the exact same headless Rust engine.
 
-| 2D Studio Workspace & Live Collaboration | Goal DAG & Independent Cross-Review | Tiered Multi-Domain Memory Explorer |
+| 2D Studio Workspace & Live Collaboration | Goal Board & Delivery Tracking | Tiered Multi-Domain Memory Explorer |
 | :---: | :---: | :---: |
-| ![Studio Workspace](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-studio-2d.png) | ![Goal DAG Kanban](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-goals-dag.png) | ![Memory Explorer](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-memory-explorer.png) |
+| ![Studio Workspace](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-studio-2d.png) | ![Goal Board & Delivery Tracking](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-goals-dag.png) | ![Memory Explorer](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-memory-explorer.png) |
 
 ---
 

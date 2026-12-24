@@ -2,7 +2,7 @@
 
 [English](Home) | [简体中文](Home-zh-CN)
 
-**Khora** 是一个基于 Rust 构建的高性能、纯数值协议、无头（Headless）多 Agent 编排与世界状态引擎，搭配完全解耦的 React/Vite 可视化控制台（`apps/khora-console`）。
+**Khora** 是一个基于 Rust 构建的高性能、纯数值协议、无头（Headless）多 Agent 协作底座与世界状态引擎，搭配完全解耦的 React/Vite 可视化控制台（`apps/khora-console`）。
 
 ---
 
@@ -24,9 +24,9 @@ Khora 是一个用 Rust 写的无头多 Agent 协作底座，不预设固定工�
 
 > **关于自带前端的重要说明**：Khora 内置了 `apps/khora-console` 方便开箱体验，但**这个前端仅仅是作者个人视角的参考业务实现**，与无头 Rust 引擎内核零耦合。它的全部视图都只消费公开的 HTTP / WebSocket / MCP 协议——**你可以直接让 AI 对接 Khora API，打造更符合你自己习惯、审美或垂直业务场景的前端界面。**
 
-| 2D 多层工作室与实时协作流 | 目标 DAG 与独立交叉验收 | 分级多域记忆与本地同步溯源 |
+| 2D 多层工作室与实时协作流 | 目标任务板与交付追踪 | 分级多域记忆与本地同步溯源 |
 | :---: | :---: | :---: |
-| ![2D 工作室与实时协作](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-studio-2d.png) | ![目标 DAG 与交叉验收](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-goals-dag.png) | ![分级多域记忆视图](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-memory-explorer.png) |
+| ![2D 工作室与实时协作](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-studio-2d.png) | ![目标任务板与交付追踪](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-goals-dag.png) | ![分级多域记忆视图](https://raw.githubusercontent.com/kovawx/khora/main/docs/assets/console-memory-explorer.png) |
 
 ---
 

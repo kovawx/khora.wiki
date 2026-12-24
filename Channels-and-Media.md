@@ -2,7 +2,7 @@
 
 [English](Channels-and-Media) | [简体中文](Channels-and-Media-zh-CN)
 
-Khora's notification and conversational I/O layer is 100% **channel-agnostic**: every driver plugs into the same `ChannelReplySink`, generic event templates, signed action links, and `/v1/files` media store.
+Multi-platform IM channels are built-in communication infrastructure in Khora, built on a **channel-agnostic** driver layer sharing `ChannelReplySink`, signed action links, and the `/v1/files` media store. Khora provides the channel capabilities without prescribing when or which channel to use—tasks and models decide when to reach out to humans.
 
 ---
 
@@ -13,7 +13,7 @@ Configure one or more channels in **Console → Settings → External Notificati
 | Driver (`format`) | Outbound Alerts | Signed Action Buttons | Bidirectional Chat & Commands | Streaming & Media |
 | :--- | :---: | :---: | :---: | :---: |
 | **`feishu`** (Lark) | Yes (HMAC-SHA256) | Yes | Yes (`event_webhook`) | Interactive Card PATCH streaming + resource download |
-| **`dingtalk`** | Yes (HMAC / proactive bot) | Yes (`actionCard`) | Yes (`stream_ws`) | AI Card streaming (`flowStatus 1→2→3`) + media download |
+| **`dingtalk`** | Yes (HMAC / proactive bot + rate-limit body check) | Yes (`actionCard`) | Yes (`stream_ws`) | AI Card streaming (`flowStatus 1→2→3`) + media download |
 | **`telegram`** | Yes (`sendMessage`, put `chat_id` in Secret) | Yes (`inline_keyboard`) | Extensible | Outbound Markdown + buttons |
 | **`slack`** | Yes | Yes (Markdown links) | No | Outbound alerts |
 | **`generic`** | Yes (JSON + `sha256=` signature) | Yes (`actions[]`) | Yes (`POST /v1/world/channels/inbound`) | Native SSE (`stream: true`) + Base64 / `file_ids` |

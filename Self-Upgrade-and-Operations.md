@@ -8,7 +8,11 @@ Khora manages multi-machine agent fleets (Windows, macOS, Linux) with zero-resta
 
 ## 1. Zero-Restart Cloud Hot-Config
 
-Every connected `khora-adapter` reports its `adapter_version`, `target_triple`, `host_name`, and optional `source_repo_dir` on connect via `POST /v1/nodes/{id}/runtime-info`.
+Every connected `khora-adapter` reports its `adapter_version`, `target_triple`, `host_name`, optional `source_repo_dir`, and dynamically discovered active/available models (zero hardcoded model lists) on connect via `POST /v1/nodes/{id}/runtime-info`.
+
+Key adapter runtime knobs:
+- `KHORA_MAX_BG_WORKERS`: Max concurrent background worker slots (default `2`, range `1..=8`), keeping the interactive chat lane non-blocking during long local builds.
+- `KHORA_BUILD_MAX_SILENT_SEC`: Max silent duration allowed while active child build processes (`cargo`, `rustc`, `go`, `npm`, etc.) remain alive (default `3600s`).
 
 Administrators can update a node's policy live via **Console → Settings → Node Self-Upgrade & Hot-Config** or `PUT /v1/nodes/{id}/policy`:
 ```json
@@ -54,11 +58,11 @@ flowchart TD
 ## 3. Versioning, Releases & Backups
 
 ### SemVer Tag Conventions
-- **Dev snapshots (`develop`)**: `v0.0.1-dev.{YYYYMMDDHHmm}` (GitHub Pre-release)
+- **Dev snapshots (`develop`)**: `v0.1.0-dev.{YYYYMMDDHHmm}` (GitHub Pre-release, aligned with `Cargo.toml`)
 - **Release candidates**: `vX.Y.Z-rc.{N}` (GitHub Pre-release)
 - **Stable releases (`main`)**: `vX.Y.Z` (GitHub Latest Stable)
 
-Pushing any `v*` tag triggers `.github/workflows/release.yml` to build, `--self-check`, and publish Linux (`x86_64`), macOS (`aarch64`), and Windows (`x86_64`) binaries with `SHA256SUMS.txt` and `adapter-manifest.json`.
+Pushing any `v*` tag triggers `.github/workflows/release.yml` to build, `--self-check`, and publish Linux (`x86_64`), macOS (`aarch64` + `x86_64`), and Windows (`x86_64`) binaries with `SHA256SUMS.txt` and `adapter-manifest.json`.
 
 ### Zero-Downtime SQLite Backups
 Schedule `deploy/backup-sqlite.sh` via cron:

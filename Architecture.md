@@ -2,7 +2,7 @@
 
 [English](Architecture) | [简体中文](Architecture-zh-CN)
 
-Khora separates its pure orchestration engine from transport, UI presentation, IM channels, and agent runtimes so each layer remains small, testable, and domain-agnostic.
+Khora separates its pure collaboration and rule kernel from transport, UI presentation, IM channels, and agent runtimes so each layer remains small, testable, and domain-agnostic.
 
 ---
 
@@ -34,10 +34,10 @@ flowchart LR
 | :--- | :--- | :--- |
 | `khora-proto` | Wire protocol structs, numeric enums (`OpCode`, `ErrCode`, `LifecycleState`) | Zero runtime/IO dependencies |
 | `khora-memory` | SQLite WAL store, tiered recall, FTS/embedding search, sync tombstones | Durable, deterministic queries |
-| `khora-core` | Node registry, space routing, Goal DAGs, approvals, world rules, budgets | Pure domain-agnostic orchestration |
+| `khora-core` | Node registry, space routing, goal container, approvals, world rules, budgets | Pure domain-agnostic collaboration kernel (no preset workflows) |
 | `khora-discovery` | Optional LAN mDNS beacon & hub discovery | Zero external daemon required |
 | `khorad` | Axum HTTP/WS/MCP server, channel drivers, `/v1/files`, `/v1/releases` | Three-tier Bearer auth enforcement |
-| `khora-adapter` | Thin cross-platform subprocess bridge for CLI agents + sync + self-upgrade | Never embeds LLM orchestration loops |
+| `khora-adapter` | Thin cross-platform CLI bridge (dual-lane concurrency + build watchdog + sync + self-upgrade) | Never embeds LLM orchestration loops |
 | `khora-node` | Native HTTP API agent runtime for multi-provider LLMs | Reuses canonical node WS protocol |
 | `khora-cli` / `khora-client` | Operator CLI and typed Rust client SDK | Scriptable automation & smoke checks |
 
@@ -73,7 +73,7 @@ All WebSocket frames share a compact JSON envelope:
 
 ---
 
-## Goal DAGs & Built-In MCP Server (`/v1/mcp`)
+## Goal Storage & Built-In MCP Server (`/v1/mcp`)
 
-- **Goal DAG Engine**: Supports subtask dependencies (`depends_on`), exclusive `resource_locks`, capability matching (`required_caps`), progress checkpoints, and **independent cross-verification** (prevents a subtask owner from self-approving verification turns).
-- **MCP Endpoint (`/v1/mcp`)**: Exposes **37** engine tools directly over JSON-RPC HTTP (e.g., `khora_world_observe`, `khora_speak`, `khora_handoff`, `khora_goal_list`, `khora_subtask_claim`, `khora_subtask_progress`, `khora_subtask_submit`, `khora_subtask_verify`, `khora_mem_search`, `khora_mem_write`, `khora_artifact_put`, `khora_notify_human`).
+- **Neutral Goal & Artifact Container**: Supports optional subtask dependencies (`depends_on`), exclusive `resource_locks`, capability hints (`required_caps`), progress checkpoints, and optional peer review stages; Khora imposes no preset workflow—tasks and models decide how work progresses.
+- **MCP Endpoint (`/v1/mcp`)**: Exposes **38** infrastructure tools directly over JSON-RPC HTTP (e.g., `khora_world_observe`, `khora_speak`, `khora_handoff`, `khora_goal_list`, `khora_subtask_claim`, `khora_subtask_progress`, `khora_subtask_handoff`, `khora_subtask_submit`, `khora_subtask_verify`, `khora_mem_search`, `khora_mem_write`, `khora_artifact_put`, `khora_notify_human`).
