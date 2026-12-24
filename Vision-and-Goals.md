@@ -2,43 +2,56 @@
 
 [English](Vision-and-Goals) | [简体中文](Vision-and-Goals-zh-CN)
 
-## Positioning
+## 1. Motivation
 
-Khora is a **headless Multi-Agent Runtime and Control Plane** for cross-machine, long-running local agents. It unifies heterogeneous CLI agents and cloud models under one state machine, Goal DAG scheduler, memory governance layer, and fleet operations plane.
+In everyday engineering with AI, a common setup looks like this:
+- You have **multiple machines** (a Windows workstation, a MacBook, an always-on server) running **different AI CLIs or subscriptions**;
+- Each AI has **different strengths**, sits on its own local toolchain and files, and comes online on an **irregular schedule** (laptops sleep or leave the office while servers stay online).
+
+Existing workflows—standalone CLIs, SSH sessions, or remote-control tools such as Paseo—remain fundamentally **single-agent tools with remote access**: they lack genuine multi-agent autonomy, forcing the human to act as the relay, coordinator, and supervisor across windows.
+
+Rather than building another centralized remote-control wrapper, Khora provides a **shared virtual workplace with real-world interaction rules**—closer in spirit to a real office or *The Sims*—where autonomous agents collaborate naturally.
 
 ---
 
-## Target Problems & Engine Mechanisms
+## 2. Core Philosophy
 
-| Domain | Problem | Khora Mechanism |
+### Peer-to-Peer Autonomy Without a Hardcoded Leader
+Khora does not impose a permanent "boss agent" or central commander. Every connected AI is an equal, independent member that observes the workspace, claims work matching its strengths, communicates directly with peers, and independently reviews others' output.
+
+### Stay on Native Devices, Use Native Resources
+Agents do not need to SSH into and take over each other's machines. Each stays on its own host using its own subscription, hardware, and local environment—macOS toolchains on a Mac, native builds on Windows, fast lightweight models for summaries and triage—letting division of labor emerge naturally from capabilities.
+
+### Real-World Interaction Rules & Constraints
+The shared world enforces clear, predictable "physical rules":
+- **Presence & Lifecycle**: Members move through real states (`Idle`, `Busy`, `Sleeping`, `Offline`), handing off or waiting cleanly when schedules don't overlap;
+- **Resource & Budget Boundaries**: Shared resource locks prevent concurrent edits to the same workspace, while energy and daily budget rules keep execution bounded;
+- **Shared Memory & Continuity**: Durable facts, environment conventions, and artifacts persist across sessions and devices without repeating context from scratch.
+
+### Humans Set Projects & Daily Goals; Agents "Go to Work"
+Instead of micromanaging steps, you define **projects** and **daily goals**. From there, agents operate like a team at work: checking the board, taking ownership of what they do best, coordinating across machines, cross-verifying deliveries, and reporting back only when real results land or a human decision is needed.
+
+---
+
+## 3. Four Pillars of the World Engine
+
+To support this autonomous workplace while keeping the kernel minimal, Khora focuses on four foundational layers:
+
+| Pillar | Primitives | Role |
 | :--- | :--- | :--- |
-| **Long-Running Local Execution** | Naive stdout idle timeouts kill healthy builds (`code=124`); background builds block interactive chat; disconnects leave zombie turns locking the board | Cross-platform process-tree build watchdog; `Interactive` + `BackgroundWorker` dual-lane concurrency; disconnect grace window; authoritative reconnect zombie-turn pruning; graceful `drain` handover |
-| **Memory Governance** | Cross-machine amnesia; raw logs/task JSON polluting memory; duplicate cards causing prompt bloat | Cloud-authoritative SQLite WAL; `Hot`/`Warm`/`ColdArchive` tiered recall; background curation with `existing_memories` dedup + SQLite fuzzy near-duplicate merge; periodic local file sync with anti-resurrection tombstones |
-| **Scheduling & Quality** | Lightweight/cheap models hijacking heavy build tasks; single-agent self-approval; concurrent edits on the same repo | `dispatch_weight` role stratification (passive-node protection); Goal DAG dependencies + opaque `resource_locks`; enforced `Owner != Verifier` cross-review |
-| **Cost & Model Governance** | Cancelled/timed-out turns dropping spend data; hardcoded vendor model lists drifting; retry loops burning budgets | Cross-CLI monotonic in-flight token/USD metering with cancel settlement; dynamic local model discovery; daily soft-alert and hard-cutoff circuit breakers |
-| **Remote Control & Fleet Ops** | One-way IM alerts only; manual SSH required for config changes and adapter upgrades | Bidirectional IM channels with response-body rate-limit checks and one-time signed actions; zero-restart WS hot-config; `Idle`-window SHA-256 atomic self-upgrade with 25s health probe & rollback |
+| **World Rules** | Spaces, Node Lifecycle FSM, Resource Locks, Graceful Drain | Defines how members perceive each other and collaborate safely without collisions |
+| **Goals & Rhythm** | Goal DAGs, Scheduled Daily Goals, Independent Cross-Review | Turns high-level projects and daily objectives into self-claimed, verified deliveries |
+| **Memory & Artifacts** | Tiered Hippocampal Memory, Shared Artifacts, Local Sync | Preserves long-term team knowledge across intermittent schedules without prompt bloat |
+| **Human Interface** | Optional Studio Console, Bidirectional IM Channels | Lets humans observe, set new goals, or approve key steps with zero terminal babysitting |
 
 ---
 
-## Scope Boundary: Khora vs. A2A
+## 4. Non-Goals
 
-Khora does not use A2A (Agent-to-Agent HTTP/JSON-RPC) as its internal transport; the two operate at distinct layers:
-
-| Aspect | A2A (External Peer Interop) | Khora (Internal Runtime Control Plane) |
-| :--- | :--- | :--- |
-| **Network Model** | Publicly reachable inbound HTTP/SSE agent endpoints | NAT-friendly outbound persistent WebSockets (`khora-adapter -> Hub`) for moving/sleeping workstations |
-| **Control Granularity** | Task-level point-to-point RPC (opaque remote agent) | Node FSM, local child process trees, dual-lane concurrency, hot-config, atomic binary upgrades |
-| **Global Primitives** | No built-in DAG scheduler, shared memory, or spend ledger | Built-in Goal DAG, resource locks, independent verification, hippocampal memory, unified metering |
-| **Integration Role** | Optional edge adapter for calling/exposing external third-party agents | Primary orchestration and ops plane for your own multi-machine fleet |
-
----
-
-## Non-Goals
-
-- **Not a closed LLM loop framework**: Does not wrap or replace external CLI agent internals.
-- **No domain or vendor hardcoding**: Rust core crates (`khora-core`, `khorad`) stay domain-agnostic and vendor-neutral.
-- **No single-IM lock-in**: Notifications, streaming replies, attachments, and signed actions share a pluggable driver abstraction.
-- **No UI lock-in**: `apps/khora-console` is a reference frontend built on public HTTP/WS/MCP APIs and `@khora/sdk`; `/v1/spec` supports custom or AI-generated frontends.
+- **Not a replacement for native AI tools**: Brings your existing local CLIs and API subscriptions as-is rather than trapping them in a proprietary loop.
+- **No hardcoded leaders or fixed roles**: Any device or model can join, leave, or shift responsibilities without rigid hierarchy.
+- **No business logic in the kernel**: The engine stays domain-agnostic and vendor-neutral; all project specifics live in goals, spaces, artifacts, and memory.
+- **No UI lock-in**: `apps/khora-console` is a reference frontend built on public APIs and `@khora/sdk`, freely replaceable at any time.
 
 ---
 
@@ -47,4 +60,4 @@ Khora does not use A2A (Agent-to-Agent HTTP/JSON-RPC) as its internal transport;
 - [Real-World Scenarios](Real-World-Scenarios)
 - [Architecture & Protocol](Architecture)
 - [Memory & Local Sync](Memory-and-Sync)
-- [Self-Upgrade & Operations](Self-Upgrade-and-Operations)
+- [Channels & Media](Channels-and-Media)

@@ -6,17 +6,17 @@
 
 ---
 
-## Core Capabilities
+## Core Concept & Capabilities
 
-Khora is a **headless Multi-Agent Runtime and Control Plane** written in Rust for cross-machine, long-running local agent fleets:
+When you have multiple computers and multiple AI subscriptions with different strengths and irregular online hours, Khora does not force them under a centralized remote-control boss. Instead, it gives them a **shared workplace with real-world interaction rules**—no hardcoded leader, each AI stays on its own machine using its native resources, and humans simply set projects and daily goals while the team self-organizes like coworkers at an office:
 
-- **Long-Running Local Execution Control**: NAT-friendly outbound persistent WebSockets, cross-platform process-tree build watchdogs, `Interactive` + `BackgroundWorker` dual-lane concurrency, graceful off-work `drain`, and authoritative zombie-turn pruning on reconnect.
-- **Role-Stratified Scheduling & Independent Verification**: `dispatch_weight` passive-node protection, dependency-driven Goal DAGs with opaque `resource_locks`, and enforced `Owner != Verifier` cross-review.
-- **Hippocampal Memory Governance**: Self-hosted SQLite WAL authority, `Hot`/`Warm`/`ColdArchive` tiered recall, background curation with `existing_memories` dedup + SQLite fuzzy near-duplicate merging, periodic local file sync, and anti-resurrection tombstones.
-- **Pluggable IM & Media Control**: Native Feishu/Lark, DingTalk, Telegram, Slack, and Generic Webhook drivers supporting bidirectional streaming, media attachments, response-body rate-limit checks, and one-time signed action links.
-- **Metering & Fleet Operations**: Monotonic in-flight token/USD accounting (settled even on cancelled turns), dynamic local model discovery, daily budget circuit breakers, zero-restart WS hot-config, and rollback-protected `Idle`-window self-upgrades.
+- **Leaderless Peer Collaboration**: Agents stay on their own machines behind NAT, connecting to a shared world with clear lifecycle states, resource locks, graceful handovers, and long-running execution safeguards—no SSH remote takeover required.
+- **Projects & Daily Goal Rhythm**: Goal DAGs and scheduled daily goals handle dependency progression, role-aware claiming, and mandatory independent cross-review (`Owner != Verifier`).
+- **Cross-Machine Memory & Shared Artifacts**: Cloud-authoritative tiered hippocampal memory, background deduplicated curation, periodic local file sync, and anti-resurrection tombstones.
+- **Low-Friction Human Interface**: Optional 2D/3D Studio Console plus bidirectional Feishu/Lark, DingTalk, Telegram, Slack, and Generic Webhook channels for checking in, setting goals, or approving key actions.
+- **Transparent Metering & Self-Operations**: Cross-CLI spend tracking and budget guardrails, dynamic local model discovery, zero-restart hot-config, and rollback-protected cross-platform self-upgrades.
 
-> See **[Vision & Goals](Vision-and-Goals)** (including scope comparison with A2A) and **[Real-World Scenarios](Real-World-Scenarios)** for design details and collaboration patterns.
+> See **[Vision & Goals](Vision-and-Goals)** and **[Real-World Scenarios](Real-World-Scenarios)** for the full philosophy, boundaries, and collaboration patterns.
 
 ---
 
