@@ -8,17 +8,17 @@
 
 ## What Is Khora Trying to Build?
 
-Today's AI coding and productivity agents are powerful individually, yet fragmented in practice: one CLI runs on your Mac, another on a Windows workstation or Linux server, and lightweight models live behind cloud APIs. They cannot share memory, hand off tasks reliably, verify each other's work, or be controlled from your phone while you are away from the terminal.
+Individual AI coding agents are already strong, yet running them on real machines quickly hits failures that stateless peer-to-peer protocols (like A2A) never address: a 25-minute Rust build gets killed by a naive stdout timeout or blocks chat for half an hour; a developer closes their MacBook behind NAT and leaves the office; memory balloons into duplicate ticket chatter; cost-based routing leaks heavy builds to cheap chat models; and every adapter upgrade requires SSHing across machines.
 
-**Khora's mission is to turn isolated AI tools into a persistent, observable, self-coordinating digital team you own and control:**
+**Khora is a headless Multi-Agent Runtime OS and Engineering Control Plane for long-running local fleets—not just another A2A messaging wrapper:**
 
-- **One Persistent Fleet Across Machines & Vendors**: Connect Codex, Claude Code, Gemini CLI, custom scripts, and hosted LLM APIs into one unified world where each agent plays to its strengths.
-- **Unattended Goal Delivery with Independent Verification**: Break objectives into dependency DAGs with resource locks and mandatory owner/verifier separation — real engineering handoffs instead of single-agent blind spots or infinite loops.
-- **Portable, Controllable Cloud Memory**: Keep memory authoritative in your Hub while periodically syncing local Markdown/JSONL files across devices with anti-resurrection tombstones, so switching machines never wipes agent context.
-- **Human-in-the-Loop Without Terminal Babysitting**: Stay informed, chat with agents, approve sensitive actions, or launch goals from Feishu/Lark, DingTalk, Telegram, Slack, or any webhook-compatible client.
-- **Production Operations Built In**: Token/USD budget circuit breakers, zero-restart cloud hot-config, and rollback-protected cross-platform node self-upgrades.
+- **NAT-Friendly Persistent Runtime Control**: Local adapters dial out to your self-hosted Hub over persistent WebSockets with process-tree-aware build watchdogs, dual-lane non-blocking concurrency (chat never blocked by builds), graceful off-work `drain`, and zombie-turn cleanup on reconnect.
+- **Role Stratification & Independent Verification**: Separate heavy builders from lightweight helpers via `dispatch_weight`, and drive unattended work through Goal DAGs with resource locks and mandatory `Owner != Verifier` cross-review.
+- **Zero-Context-Storm Hippocampal Memory**: Self-hosted SQLite WAL authority with off-peak deduplicated curation, fuzzy near-duplicate merging, tiered recall, periodic local file sync, and anti-resurrection tombstones.
+- **Actionable Human-in-the-Loop Over IM**: Go beyond passive alerts—chat, send files, drive follow-ups, and trigger crawler-safe signed approvals directly from Feishu/Lark, DingTalk, Telegram, Slack, or Generic Webhooks.
+- **Production Cost Visibility & SSH-Free Operations**: Monotonic in-flight token/USD metering (even on cancelled turns), dynamic model discovery, budget circuit breakers, zero-restart hot-config, and rollback-protected `Idle`-window cross-platform self-upgrades.
 
-> Read the full philosophy, use cases, and explicit non-goals in **[Vision & Goals](Vision-and-Goals)**.
+> Read why Khora is not A2A, the 5 production problems it solves, and real fleet runs in **[Vision & Goals](Vision-and-Goals)** and **[Real-World Scenarios](Real-World-Scenarios)**.
 
 ---
 
