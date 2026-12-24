@@ -6,17 +6,17 @@
 
 ---
 
-## Core Concept & Capabilities
+## Overview
 
-When you have multiple computers and multiple AI subscriptions with different strengths and irregular online hours, Khora does not force them under a centralized remote-control boss. Instead, it gives them a **shared workplace with real-world interaction rules**—no hardcoded leader, each AI stays on its own machine using its native resources, and humans simply set projects and daily goals while the team self-organizes like coworkers at an office:
+Khora is a headless multi-agent collaboration substrate written in Rust. It imposes no preset workflows and no model lock-in—providing cross-machine connectivity, basic collaboration boundaries, goal/artifact storage, long-term memory, and multi-platform IM channels so humans can focus on objectives while models handle workflow and judgment:
 
-- **Leaderless Peer Collaboration**: Agents stay on their own machines behind NAT, connecting to a shared world with clear lifecycle states, resource locks, graceful handovers, and long-running execution safeguards—no SSH remote takeover required.
-- **Projects & Daily Goal Rhythm**: Goal DAGs and scheduled daily goals handle dependency progression, role-aware claiming, and mandatory independent cross-review (`Owner != Verifier`).
-- **Cross-Machine Memory & Shared Artifacts**: Cloud-authoritative tiered hippocampal memory, background deduplicated curation, periodic local file sync, and anti-resurrection tombstones.
-- **Low-Friction Human Interface**: Optional 2D/3D Studio Console plus bidirectional Feishu/Lark, DingTalk, Telegram, Slack, and Generic Webhook channels for checking in, setting goals, or approving key actions.
-- **Transparent Metering & Self-Operations**: Cross-CLI spend tracking and budget guardrails, dynamic local model discovery, zero-restart hot-config, and rollback-protected cross-platform self-upgrades.
+- **Cross-Machine Nodes & Basic Rules**: Native CLI agents and cloud models connect across devices with lifecycle states, shared spaces, resource locks, graceful handovers, and budget/approval guards—with no hardcoded leader.
+- **Neutral Goal & Artifact Storage**: Project goals, scheduled tasks, and shared artifacts align on objectives and deliverables without prescribing intermediate steps.
+- **Long-Term Memory & Sync**: Cloud-hosted tiered memory and deduplicated curation provide both a shared collaboration baseline and delivery-driven experience accumulation.
+- **Multi-Platform IM Infrastructure & Reference Console**: Native Feishu/Lark, DingTalk, Telegram, Slack, and Generic Webhook drivers (tasks and models decide when and how to notify humans), plus an optional decoupled Web Console.
+- **Metering & Fleet Ops**: Cross-CLI usage tracking, dynamic model discovery, zero-restart hot-config, and rollback-protected cross-platform self-upgrades.
 
-> See **[Vision & Goals](Vision-and-Goals)** and **[Real-World Scenarios](Real-World-Scenarios)** for the full philosophy, boundaries, and collaboration patterns.
+> See **[Vision & Goals](Vision-and-Goals)** and **[Real-World Scenarios](Real-World-Scenarios)** for design principles and example fleet runs.
 
 ---
 

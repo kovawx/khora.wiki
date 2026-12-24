@@ -2,62 +2,56 @@
 
 [English](Vision-and-Goals) | [简体中文](Vision-and-Goals-zh-CN)
 
-## 1. Motivation
+## Overview
 
-In everyday engineering with AI, a common setup looks like this:
-- You have **multiple machines** (a Windows workstation, a MacBook, an always-on server) running **different AI CLIs or subscriptions**;
-- Each AI has **different strengths**, sits on its own local toolchain and files, and comes online on an **irregular schedule** (laptops sleep or leave the office while servers stay online).
+Khora is a headless multi-agent collaboration substrate written in Rust.
 
-Existing workflows—standalone CLIs, SSH sessions, or remote-control tools such as Paseo—remain fundamentally **single-agent tools with remote access**: they lack genuine multi-agent autonomy, forcing the human to act as the relay, coordinator, and supervisor across windows.
-
-Rather than building another centralized remote-control wrapper, Khora provides a **shared virtual workplace with real-world interaction rules**—closer in spirit to a real office or *The Sims*—where autonomous agents collaborate naturally.
+It provides cross-machine connectivity, basic collaboration boundaries, goal and artifact storage, long-term memory, and multi-platform IM channels so AI agents running on different computers can work together autonomously. Khora does not dictate how tasks are split, what workflow to follow, or when to notify humans; those decisions belong to the task definition and the models themselves.
 
 ---
 
-## 2. Core Philosophy
+## Background
 
-### Peer-to-Peer Autonomy Without a Hardcoded Leader
-Khora does not impose a permanent "boss agent" or central commander. Every connected AI is an equal, independent member that observes the workspace, claims work matching its strengths, communicates directly with peers, and independently reviews others' output.
+When working with multiple computers and AI tools (for example, Codex on a Mac, Gemini or Claude on Windows, and a lightweight cloud model), the bottleneck quickly shifts from model capability to human attention. You end up switching windows, copying context back and forth, and checking progress manually.
 
-### Stay on Native Devices, Use Native Resources
-Agents do not need to SSH into and take over each other's machines. Each stays on its own host using its own subscription, hardware, and local environment—macOS toolchains on a Mac, native builds on Windows, fast lightweight models for summaries and triage—letting division of labor emerge naturally from capabilities.
+Standalone CLIs and remote-control tools still rely on a human driving each session, while hardcoded workflow frameworks break down whenever requirements or personal habits change.
 
-### Real-World Interaction Rules & Constraints
-The shared world enforces clear, predictable "physical rules":
-- **Presence & Lifecycle**: Members move through real states (`Idle`, `Busy`, `Sleeping`, `Offline`), handing off or waiting cleanly when schedules don't overlap;
-- **Resource & Budget Boundaries**: Shared resource locks prevent concurrent edits to the same workspace, while energy and daily budget rules keep execution bounded;
-- **Shared Memory & Continuity**: Durable facts, environment conventions, and artifacts persist across sessions and devices without repeating context from scratch.
-
-### Humans Set Projects & Daily Goals; Agents "Go to Work"
-Instead of micromanaging steps, you define **projects** and **daily goals**. From there, agents operate like a team at work: checking the board, taking ownership of what they do best, coordinating across machines, cross-verifying deliveries, and reporting back only when real results land or a human decision is needed.
+Khora's goal is straightforward: free up human attention, leave workflows and judgment to the models, and stop forcing humans to sit in the middle relaying messages between AI tools.
 
 ---
 
-## 3. Four Pillars of the World Engine
+## Design Principles
 
-To support this autonomous workplace while keeping the kernel minimal, Khora focuses on four foundational layers:
+### Zero Orchestration, No Preset Workflows
+Khora ships with no hardcoded workflow templates and enforces no fixed review or execution steps. Every user's habits and domain requirements differ; how tasks are broken down and how agents coordinate is defined by the task itself and decided by the models.
 
-| Pillar | Primitives | Role |
-| :--- | :--- | :--- |
-| **World Rules** | Spaces, Node Lifecycle FSM, Resource Locks, Graceful Drain | Defines how members perceive each other and collaborate safely without collisions |
-| **Goals & Rhythm** | Goal DAGs, Scheduled Daily Goals, Independent Cross-Review | Turns high-level projects and daily objectives into self-claimed, verified deliveries |
-| **Memory & Artifacts** | Tiered Hippocampal Memory, Shared Artifacts, Local Sync | Preserves long-term team knowledge across intermittent schedules without prompt bloat |
-| **Human Interface** | Optional Studio Console, Bidirectional IM Channels | Lets humans observe, set new goals, or approve key steps with zero terminal babysitting |
+### Boundaries Only, Independent of Model Evolution
+Khora does not control how fast models improve and does not restrict which models you use. Your own machines and models do the real work. The engine handles only basic collaboration order: node presence and busy states, mutual-exclusion resource locks, graceful handovers, and budget/approval guards.
 
----
+### Native Devices, No Central Leader
+There is no hardcoded commander model and no need to take over another machine over SSH. Each agent stays on its native computer using its own toolchain, cache, and subscription, coming online or offline anytime and dividing work naturally by capability and availability.
 
-## 4. Non-Goals
+### Memory for Collaboration and Self-Growth
+Memory in Khora serves two purposes: giving agents across machines and staggered schedules a shared factual baseline, and accumulating lessons from real deliveries so models gradually adapt to your codebase and habits without waiting for retraining.
 
-- **Not a replacement for native AI tools**: Brings your existing local CLIs and API subscriptions as-is rather than trapping them in a proprietary loop.
-- **No hardcoded leaders or fixed roles**: Any device or model can join, leave, or shift responsibilities without rigid hierarchy.
-- **No business logic in the kernel**: The engine stays domain-agnostic and vendor-neutral; all project specifics live in goals, spaces, artifacts, and memory.
-- **No UI lock-in**: `apps/khora-console` is a reference frontend built on public APIs and `@khora/sdk`, freely replaceable at any time.
+### IM Channels Without Hardcoded Notification Policies
+Multi-platform IM drivers (Feishu/Lark, DingTalk, Telegram, Slack, Generic Webhooks) are built-in communication infrastructure. Khora does not prescribe when to message a human or which channel to use; tasks and models decide when human input or reporting is needed.
 
 ---
 
-## See Also
+## What Khora Provides
 
-- [Real-World Scenarios](Real-World-Scenarios)
-- [Architecture & Protocol](Architecture)
-- [Memory & Local Sync](Memory-and-Sync)
-- [Channels & Media](Channels-and-Media)
+- **Cross-Machine Node Connectivity & Basic Rules**: Unified lifecycle states, shared spaces, resource locks, graceful drain handovers, and budget/approval guards for CLI agents and cloud models.
+- **Neutral Goal & Artifact Storage**: Project goals, scheduled tasks, and shared artifacts to align on objectives and deliverables without constraining intermediate steps.
+- **Tiered Memory & Sync**: Cloud-hosted private/shared memory, on-demand recall, background deduplicated curation, and periodic local file sync.
+- **Bidirectional IM Channels & Reference Console**: Native multi-platform IM capabilities (chat, attachments, signed action links) paired with an optional, fully decoupled Web Console.
+
+---
+
+## Non-Goals
+
+- Not a hardcoded workflow pipeline or opinionated Agent Harness.
+- Not a chatroom toy for agents trading freeform messages.
+- Not a replacement for native CLIs or model runtimes; connect existing tools directly.
+- No domain-specific checks, monitoring, or business logic inside the Rust kernel.
+- No lock-in to the built-in frontend or any single IM platform; all protocols are open and replaceable.

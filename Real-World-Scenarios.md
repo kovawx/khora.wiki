@@ -2,7 +2,7 @@
 
 [English](Real-World-Scenarios) | [简体中文](Real-World-Scenarios-zh-CN)
 
-This page documents standard operational patterns in Khora based on a 3-node cross-platform engineering topology.
+This page documents example usage runs in Khora on a 3-node cross-platform engineering setup. All specific workflows and review rules shown below are defined by the user's tasks rather than hardcoded by the engine.
 
 ## Reference Fleet Topology
 
@@ -40,14 +40,14 @@ Mechanisms involved:
 
 ---
 
-## Pattern 2: Unattended Goal DAG + Enforced Independent Verification
+## Example 2: Unattended Nightly Goals & Task-Defined Cross-Review
 
-For scheduled sweeps, bug fixes, and pre-release pipelines:
+When a user's task instructions define a scheduled maintenance and verification flow:
 
-1. **Dependency Progression**: Downstream integration/report subtasks remain `Pending` until all `depends_on` subtasks reach `Done`.
+1. **Dependency Progression**: Downstream integration/report subtasks remain `Pending` until upstream `depends_on` subtasks reach `Done`.
 2. **Resource Locks**: Subtasks declaring the same `resource_locks` key serialize automatically to prevent workspace contention.
-3. **Independent Verification (`Owner != Verifier`)**: Calling `khora_subtask_complete` moves a subtask to `InReview` and dispatches a distinct primary peer to validate the Commit SHA and evidence before `khora_subtask_verify` closes it.
-4. **Conditional Reporting**: `khora_notify_human` pushes digests to IM only on actual changes, releases, or blockers; no-op runs stay silent.
+3. **Optional Peer Review**: If a task calls for independent verification on another host, the completed deliverable can move to review for another member to check the Commit SHA and artifacts before closing.
+4. **Task-Driven Notifications**: The task or model calls `khora_notify_human` to report over IM only when real changes, releases, or blockers occur.
 
 ---
 
